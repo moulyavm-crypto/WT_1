@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Projects Gallery by VM Moulya (4GW24CS112) with interactive category filtering powered by jQuery.">
+    <title>Projects Gallery | VM Moulya — Student Portfolio</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <a class="skip-link" href="#main-content">Skip to main content</a>
+
+    <!-- Shared Navigation Header -->
+    <header class="site-header">
+        <div class="container nav-wrapper">
+            <a href="index.html" class="brand" aria-label="VM Moulya Home">
+                <span class="brand-badge" aria-hidden="true">VM</span>
+                <span class="brand-text">
+                    VM Moulya
+                    <span>4GW24CS112</span>
+                </span>
+            </a>
+
+            <nav aria-label="Primary navigation">
+                <ul class="nav-menu" id="nav-menu">
+                    <li><a href="index.html" class="nav-link">Home</a></li>
+                    <li><a href="about.html" class="nav-link">About</a></li>
+                    <li><a href="projects.html" class="nav-link active" aria-current="page">Projects Gallery</a></li>
+                    <li><a href="certificates.html" class="nav-link">Certificates</a></li>
+                    <li><a href="contact.html" class="nav-link">Contact</a></li>
+                </ul>
+            </nav>
+
+            <div class="nav-actions">
+                <button type="button" class="theme-toggle" id="theme-toggle" aria-label="Switch to dark theme" aria-pressed="false">
+                    <span class="theme-icon" aria-hidden="true">☾</span>
+                    <span class="theme-label">Dark</span>
+                </button>
+                <button type="button" class="menu-toggle" id="menu-toggle" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="nav-menu">☰</button>
+            </div>
+        </div>
+    </header>
+
+    <main id="main-content">
+        <!-- Page Header -->
+        <section class="page-header">
+            <div class="container">
+                <nav class="breadcrumb" aria-label="Breadcrumb">
+                    <a href="index.html">Home</a> / <span aria-current="page">Projects Gallery</span>
+                </nav>
+                <h1 class="page-title">Projects Gallery</h1>
+                <p class="page-subtitle">
+                    Filter projects by category using jQuery and expand any card to inspect details.
+                </p>
+            </div>
+        </section>
+
+        <!-- Filterable Gallery Section -->
+        <section class="section">
+            <div class="container">
+                <div class="notice-box" role="note">
+                    <strong>Note:</strong> Project #1 is this live VTU Web Technology Lab Assignment 1 website.
+                    The remaining entries are realistic <strong>sample placeholders</strong> so you can easily
+                    replace titles, descriptions, and links with your completed mini-projects later.
+                </div>
+
+                <!-- jQuery Filter Bar -->
+                <div class="filter-bar" role="region" aria-label="Filter projects by category">
+                    <div class="filter-buttons">
+                        <button type="button" class="filter-btn active" data-filter="all" aria-pressed="true">All</button>
+                        <button type="button" class="filter-btn" data-filter="web" aria-pressed="false">Web Dev</button>
+                        <button type="button" class="filter-btn" data-filter="js" aria-pressed="false">JavaScript</button>
+                        <button type="button" class="filter-btn" data-filter="db" aria-pressed="false">Database</button>
+                        <button type="button" class="filter-btn" data-filter="python" aria-pressed="false">Python</button>
+                    </div>
+                    <p class="project-count" id="project-count" aria-live="polite">Showing 6 projects (All)</p>
+                </div>
+
+                <!-- Project Cards Grid -->
+                <div class="grid-3" id="projects-grid">
+                    <!-- Project 1: Current Lab Assignment -->
+                    <article class="project-card" data-category="web js">
+                        <img class="project-thumb" src="images/project-web.jpg" alt="Laptop showing responsive webpage wireframe layout" loading="lazy">
+                        <div class="project-body">
+                            <div class="tag-row">
+                                <span class="tag tag-primary">Web Dev</span>
+                                <span class="tag">JavaScript</span>
+                                <span class="real-tag">Current Lab</span>
+                            </div>
+                            <h3>Personal Student Portfolio</h3>
+                            <p>
+                                Five-page responsive portfolio created for VTU Web Technology Lab Assignment 1
+                                with dark/light theme toggle, jQuery filtering, and form validation.
+                            </p>
+                            <div class="project-footer">
+                                <button type="button" class="btn btn-secondary btn-sm toggle-details-btn" aria-expanded="false">View Details</button>
+                                <span class="muted-note">HTML · CSS · jQuery</span>
+                            </div>
+                            <div class="project-details">
+                                <strong>Highlights:</strong>
+                                <ul>
+                                    <li>Semantic HTML5 across five linked pages</li>
+                                    <li>Light/dark theme saved with <code>localStorage</code></li>
+                                    <li>Animated skill bars and slide-toggle panels</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </article>
+
+                    <!-- Project 2: Placeholder -->
+                    <article class="project-card" data-category="web">
+                        <img class="project-thumb" src="images/project-campus.jpg" alt="Student study planner web application interface illustration" loading="lazy">
+                        <div class="project-body">
+                            <div class="tag-row">
+                                <span class="tag tag-primary">Web Dev</span>
+                                <span class="placeholder-tag">Placeholder</span>
+                            </div>
+                            <h3>Semester Study Planner UI</h3>
+                            <p>
+                                Sample layout concept for organizing subject timetables, assignment deadlines,
+                                and revision checklists in a clean mobile-friendly grid.
+                            </p>
+                            <div class="project-footer">
+                                <button type="button" class="btn btn-secondary btn-sm toggle-details-btn" aria-expanded="false">View Details</button>
+                                <span class="muted-note">HTML5 · CSS Grid</span>
+                            </div>
+                            <div class="project-details">
+                                <strong>Sample Scope:</strong>
+                                <ul>
+                                    <li>Responsive card layout for weekly tasks</li>
+                                    <li>Color-coded subject tags and status badges</li>
+                                    <li>Replace with your own GitHub repo URL</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </article>
+
+                    <!-- Project 3: Placeholder -->
+                    <article class="project-card" data-category="js web">
+                        <img class="project-thumb" src="images/project-web.jpg" alt="Code and web UI preview illustration" loading="lazy">
+                        <div class="project-body">
+                            <div class="tag-row">
+                                <span class="tag tag-primary">JavaScript</span>
+                                <span class="tag">Web Dev</span>
+                                <span class="placeholder-tag">Placeholder</span>
+                            </div>
+                            <h3>Interactive Quiz Web App</h3>
+                            <p>
+                                Sample browser-based MCQ quiz concept featuring instant feedback, score
+                                calculation, and a question progress indicator.
+                            </p>
+                            <div class="project-footer">
+                                <button type="button" class="btn btn-secondary btn-sm toggle-details-btn" aria-expanded="false">View Details</button>
+                                <span class="muted-note">JS · DOM</span>
+                            </div>
+                            <div class="project-details">
+                                <strong>Sample Scope:</strong>
+                                <ul>
+                                    <li>Dynamic DOM updates without page reload</li>
+                                    <li>Score summary card and retry button</li>
+                                    <li>Replace with your actual JavaScript project</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </article>
+
+                    <!-- Project 4: Placeholder -->
+                    <article class="project-card" data-category="db">
+                        <img class="project-thumb" src="images/project-db.jpg" alt="Database tables and analytics chart illustration" loading="lazy">
+                        <div class="project-body">
+                            <div class="tag-row">
+                                <span class="tag tag-primary">Database</span>
+                                <span class="placeholder-tag">Placeholder</span>
+                            </div>
+                            <h3>Library Records SQL Schema</h3>
+                            <p>
+                                Sample DBMS mini-project slot demonstrating normalized tables for books,
+                                student borrowers, issue logs, and overdue queries.
+                            </p>
+                            <div class="project-footer">
+                                <button type="button" class="btn btn-secondary btn-sm toggle-details-btn" aria-expanded="false">View Details</button>
+                                <span class="muted-note">SQL · DBMS</span>
+                            </div>
+                            <div class="project-details">
+                                <strong>Sample Scope:</strong>
+                                <ul>
+                                    <li>ER diagram and 3NF relational schema</li>
+                                    <li>JOIN and aggregate query examples</li>
+                                    <li>Replace with your DBMS lab mini-project</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </article>
+
+                    <!-- Project 5: Placeholder -->
+                    <article class="project-card" data-category="python">
+                        <img class="project-thumb" src="images/project-python.jpg" alt="Python code window and data chart illustration" loading="lazy">
+                        <div class="project-body">
+                            <div class="tag-row">
+                                <span class="tag tag-primary">Python</span>
+                                <span class="placeholder-tag">Placeholder</span>
+                            </div>
+                            <h3>Marks CSV Summary Script</h3>
+                            <p>
+                                Sample Python utility concept for reading student CSV data and computing
+                                basic totals, averages, and subject-wise summaries.
+                            </p>
+                            <div class="project-footer">
+                                <button type="button" class="btn btn-secondary btn-sm toggle-details-btn" aria-expanded="false">View Details</button>
+                                <span class="muted-note">Python · CSV</span>
+                            </div>
+                            <div class="project-details">
+                                <strong>Sample Scope:</strong>
+                                <ul>
+                                    <li>File handling with Python's <code>csv</code> module</li>
+                                    <li>Input validation and clean console summary</li>
+                                    <li>Replace with your Python coursework script</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </article>
+
+                    <!-- Project 6: Placeholder -->
+                    <article class="project-card" data-category="js db">
+                        <img class="project-thumb" src="images/project-db.jpg" alt="Structured dashboard and records illustration" loading="lazy">
+                        <div class="project-body">
+                            <div class="tag-row">
+                                <span class="tag tag-primary">JavaScript</span>
+                                <span class="tag">Database</span>
+                                <span class="placeholder-tag">Placeholder</span>
+                            </div>
+                            <h3>Notes Search &amp; Filter UI</h3>
+                            <p>
+                                Sample front-end concept for searching and filtering saved study notes by
+                                semester and subject keyword right in the browser.
+                            </p>
+                            <div class="project-footer">
+                                <button type="button" class="btn btn-secondary btn-sm toggle-details-btn" aria-expanded="false">View Details</button>
+                                <span class="muted-note">JS · localStorage</span>
+                            </div>
+                            <div class="project-details">
+                                <strong>Sample Scope:</strong>
+                                <ul>
+                                    <li>Client-side search filtering with instant UI updates</li>
+                                    <li>Tag grouping using browser storage</li>
+                                    <li>Replace with your actual app when completed</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </article>
+                </div>
+
+                <div class="empty-state" id="projects-empty">
+                    No projects match the selected category. Try selecting "All".
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Shared Footer -->
+    <footer class="site-footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-brand">
+                    <strong>VM Moulya — Student Portfolio</strong>
+                    <span>USN: 4GW24CS112 | CSE — 5th Semester</span>
+                </div>
+                <nav aria-label="Footer navigation">
+                    <ul class="footer-links">
+                        <li><a href="index.html">Home</a></li>
+                        <li><a href="about.html">About</a></li>
+                        <li><a href="projects.html">Projects</a></li>
+                        <li><a href="certificates.html">Certificates</a></li>
+                        <li><a href="contact.html">Contact</a></li>
+                    </ul>
+                </nav>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; <span class="current-year">2026</span> VM Moulya. Built for VTU Web Technology Lab Assignment 1 (Q2).</p>
+                <p>HTML5 · CSS3 · JavaScript · jQuery</p>
+            </div>
+        </div>
+    </footer>
+
+    <button type="button" class="back-to-top" id="back-to-top" aria-label="Back to top">↑</button>
+
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+    <script src="js/jquery-effects.js"></script>
+    <script src="js/script.js"></script>
+</body>
+</html>

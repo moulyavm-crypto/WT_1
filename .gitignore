@@ -1,0 +1,17 @@
+# Operating System files
+Thumbs.db
+Desktop.ini
+.DS_Store
+
+# Editor / IDE settings
+.vscode/
+.idea/
+
+# Temporary and log files
+*.log
+*.tmp
+*.bak
+*~
+
+# Node modules (not used in this project)
+node_modules/

@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Student portfolio of VM Moulya (USN: 4GW24CS112), 5th Semester Computer Science and Engineering — VTU Web Technology Laboratory Assignment 1.">
+    <title>Home | VM Moulya — Student Portfolio</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <a class="skip-link" href="#main-content">Skip to main content</a>
+
+    <!-- Shared Navigation Header -->
+    <header class="site-header">
+        <div class="container nav-wrapper">
+            <a href="index.html" class="brand" aria-label="VM Moulya Home">
+                <span class="brand-badge" aria-hidden="true">VM</span>
+                <span class="brand-text">
+                    VM Moulya
+                    <span>4GW24CS112</span>
+                </span>
+            </a>
+
+            <nav aria-label="Primary navigation">
+                <ul class="nav-menu" id="nav-menu">
+                    <li><a href="index.html" class="nav-link active" aria-current="page">Home</a></li>
+                    <li><a href="about.html" class="nav-link">About</a></li>
+                    <li><a href="projects.html" class="nav-link">Projects Gallery</a></li>
+                    <li><a href="certificates.html" class="nav-link">Certificates</a></li>
+                    <li><a href="contact.html" class="nav-link">Contact</a></li>
+                </ul>
+            </nav>
+
+            <div class="nav-actions">
+                <button type="button" class="theme-toggle" id="theme-toggle" aria-label="Switch to dark theme" aria-pressed="false">
+                    <span class="theme-icon" aria-hidden="true">☾</span>
+                    <span class="theme-label">Dark</span>
+                </button>
+                <button type="button" class="menu-toggle" id="menu-toggle" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="nav-menu">☰</button>
+            </div>
+        </div>
+    </header>
+
+    <main id="main-content">
+        <!-- Hero Section -->
+        <section class="hero">
+            <div class="container hero-grid">
+                <div class="hero-content">
+                    <p class="hero-greeting" id="greeting-text">Welcome to my portfolio</p>
+                    <h1 class="hero-title">VM Moulya</h1>
+                    <p class="hero-role">Computer Science &amp; Engineering Student — 5th Semester</p>
+
+                    <div class="hero-meta">
+                        <span class="meta-pill">USN: 4GW24CS112</span>
+                        <span class="meta-pill">VTU WT Lab · Assignment 1</span>
+                        <span class="meta-pill">Q2: Student Portfolio</span>
+                    </div>
+
+                    <p class="hero-text">
+                        This multi-page student portfolio showcases my academic profile, web development
+                        skills, sample project gallery, certificate slots, and contact form — built using
+                        semantic HTML5, CSS3, JavaScript, and jQuery.
+                    </p>
+
+                    <div class="hero-actions">
+                        <a href="projects.html" class="btn btn-primary">Explore Projects</a>
+                        <a href="contact.html" class="btn btn-secondary">Get in Touch</a>
+                    </div>
+                </div>
+
+                <aside class="hero-visual" aria-label="Student profile preview">
+                    <figure class="profile-frame">
+                        <img src="images/profile-avatar.jpg" alt="Minimalist illustrated student portrait avatar placeholder for VM Moulya">
+                        <figcaption class="profile-caption">
+                            <div>
+                                <strong>VM Moulya</strong>
+                                <span>CSE · 5th Semester</span>
+                            </div>
+                            <span class="status-dot">Student</span>
+                        </figcaption>
+                    </figure>
+                </aside>
+            </div>
+        </section>
+
+        <!-- Portfolio Overview Highlights -->
+        <section class="section">
+            <div class="container">
+                <div class="section-header">
+                    <span class="eyebrow">Overview</span>
+                    <h2 class="section-title">What You Will Find Here</h2>
+                    <p class="section-subtitle">
+                        Navigate across all five dedicated pages using the common navigation bar above.
+                    </p>
+                </div>
+
+                <div class="grid-3">
+                    <article class="card">
+                        <div class="card-icon" aria-hidden="true">01</div>
+                        <h3>About &amp; Academics</h3>
+                        <p>
+                            Personal academic summary, semester coursework table, learning goals,
+                            and self-assessed technical skills with animated progress bars.
+                        </p>
+                        <a href="about.html" class="card-link">Read About Me →</a>
+                    </article>
+
+                    <article class="card">
+                        <div class="card-icon" aria-hidden="true">02</div>
+                        <h3>Projects Gallery</h3>
+                        <p>
+                            Responsive gallery featuring interactive category filtering powered by
+                            jQuery and expandable project detail drawers.
+                        </p>
+                        <a href="projects.html" class="card-link">Browse Projects →</a>
+                    </article>
+
+                    <article class="card">
+                        <div class="card-icon" aria-hidden="true">03</div>
+                        <h3>Certificates &amp; Contact</h3>
+                        <p>
+                            Structured placeholder slots ready for verified certificates, plus a
+                            validated contact form with live character count.
+                        </p>
+                        <a href="certificates.html" class="card-link">View Certificates →</a>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <!-- Animated Skills Preview -->
+        <section class="section section-alt">
+            <div class="container">
+                <div class="section-header">
+                    <span class="eyebrow">Skills</span>
+                    <h2 class="section-title">Technical Skill Snapshot</h2>
+                    <p class="section-subtitle">
+                        Animated using jQuery. These percentages are editable self-assessment placeholders
+                        reflecting coursework areas covered up to 5th Semester.
+                    </p>
+                </div>
+
+                <div class="skills-grid">
+                    <article class="skill-group">
+                        <h3>Web Technologies</h3>
+
+                        <div class="skill-item">
+                            <div class="skill-label-row">
+                                <span class="skill-name">HTML5 &amp; Semantic Markup</span>
+                                <span class="skill-percent">85%</span>
+                            </div>
+                            <div class="skill-track" role="progressbar" aria-label="HTML5 skill level" aria-valuenow="85" aria-valuemin="0" aria-valuemax="100">
+                                <div class="skill-fill" data-level="85"></div>
+                            </div>
+                        </div>
+
+                        <div class="skill-item">
+                            <div class="skill-label-row">
+                                <span class="skill-name">CSS3 &amp; Responsive Design</span>
+                                <span class="skill-percent">80%</span>
+                            </div>
+                            <div class="skill-track" role="progressbar" aria-label="CSS3 skill level" aria-valuenow="80" aria-valuemin="0" aria-valuemax="100">
+                                <div class="skill-fill" data-level="80"></div>
+                            </div>
+                        </div>
+
+                        <div class="skill-item">
+                            <div class="skill-label-row">
+                                <span class="skill-name">JavaScript (DOM &amp; Events)</span>
+                                <span class="skill-percent">72%</span>
+                            </div>
+                            <div class="skill-track" role="progressbar" aria-label="JavaScript skill level" aria-valuenow="72" aria-valuemin="0" aria-valuemax="100">
+                                <div class="skill-fill" data-level="72"></div>
+                            </div>
+                        </div>
+                    </article>
+
+                    <article class="skill-group">
+                        <h3>Core CS &amp; Libraries</h3>
+
+                        <div class="skill-item">
+                            <div class="skill-label-row">
+                                <span class="skill-name">jQuery &amp; UI Effects</span>
+                                <span class="skill-percent">70%</span>
+                            </div>
+                            <div class="skill-track" role="progressbar" aria-label="jQuery skill level" aria-valuenow="70" aria-valuemin="0" aria-valuemax="100">
+                                <div class="skill-fill" data-level="70"></div>
+                            </div>
+                        </div>
+
+                        <div class="skill-item">
+                            <div class="skill-label-row">
+                                <span class="skill-name">Python / Programming Basics</span>
+                                <span class="skill-percent">75%</span>
+                            </div>
+                            <div class="skill-track" role="progressbar" aria-label="Python skill level" aria-valuenow="75" aria-valuemin="0" aria-valuemax="100">
+                                <div class="skill-fill" data-level="75"></div>
+                            </div>
+                        </div>
+
+                        <div class="skill-item">
+                            <div class="skill-label-row">
+                                <span class="skill-name">SQL &amp; DBMS Fundamentals</span>
+                                <span class="skill-percent">68%</span>
+                            </div>
+                            <div class="skill-track" role="progressbar" aria-label="SQL and DBMS skill level" aria-valuenow="68" aria-valuemin="0" aria-valuemax="100">
+                                <div class="skill-fill" data-level="68"></div>
+                            </div>
+                        </div>
+                    </article>
+                </div>
+
+                <div class="skill-actions">
+                    <p class="muted-note">Tip: Adjust <code>data-level</code> values in HTML to match your actual comfort levels.</p>
+                    <button type="button" class="btn btn-secondary btn-sm" id="replay-skills-btn">Replay Animation</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Quick Call to Action -->
+        <section class="section">
+            <div class="container">
+                <div class="card">
+                    <span class="eyebrow">Connect</span>
+                    <h2 class="section-title">Have Feedback on This Portfolio?</h2>
+                    <p class="section-subtitle">
+                        Visit the Contact page to try the client-side validated message form or check the
+                        placeholder contact details.
+                    </p>
+                    <div class="hero-actions" style="margin-top: 1.25rem;">
+                        <a href="contact.html" class="btn btn-primary">Open Contact Form</a>
+                        <a href="about.html" class="btn btn-secondary">View Academic Table</a>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Shared Footer -->
+    <footer class="site-footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-brand">
+                    <strong>VM Moulya — Student Portfolio</strong>
+                    <span>USN: 4GW24CS112 | CSE — 5th Semester</span>
+                </div>
+                <nav aria-label="Footer navigation">
+                    <ul class="footer-links">
+                        <li><a href="index.html">Home</a></li>
+                        <li><a href="about.html">About</a></li>
+                        <li><a href="projects.html">Projects</a></li>
+                        <li><a href="certificates.html">Certificates</a></li>
+                        <li><a href="contact.html">Contact</a></li>
+                    </ul>
+                </nav>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; <span class="current-year">2026</span> VM Moulya. Built for VTU Web Technology Lab Assignment 1 (Q2).</p>
+                <p>HTML5 · CSS3 · JavaScript · jQuery</p>
+            </div>
+        </div>
+    </footer>
+
+    <button type="button" class="back-to-top" id="back-to-top" aria-label="Back to top">↑</button>
+
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+    <script src="js/jquery-effects.js"></script>
+    <script src="js/script.js"></script>
+</body>
+</html>
