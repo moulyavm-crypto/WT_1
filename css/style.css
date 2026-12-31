@@ -1380,3 +1380,339 @@ textarea.form-control {
         width: 100%;
     }
 }
+
+/* ==========================================================================
+   17. Certificate Management System (certificates.html)
+   ========================================================================== */
+body.modal-open {
+    overflow: hidden;
+}
+
+.cert-toolbar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    margin-bottom: 1.25rem;
+}
+
+.cert-toolbar-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.65rem;
+}
+
+.cert-search-wrap {
+    flex: 1;
+    min-width: 240px;
+    max-width: 400px;
+}
+
+.cert-search-input {
+    width: 100%;
+    padding: 0.65rem 0.95rem;
+    border: 1px solid var(--border);
+    border-radius: 999px;
+    background-color: var(--surface);
+    color: var(--text);
+    transition: border-color var(--transition), box-shadow var(--transition);
+}
+
+.cert-search-input:focus {
+    outline: none;
+    border-color: var(--primary);
+    box-shadow: 0 0 0 3px var(--primary-soft);
+}
+
+/* Unsaved Changes Banner (GitHub Pages Workflow) */
+.unsaved-banner {
+    display: none;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    padding: 0.95rem 1.2rem;
+    margin-bottom: 1.5rem;
+    background-color: var(--accent-soft);
+    border: 1px solid var(--accent);
+    border-left: 4px solid var(--accent);
+    border-radius: var(--radius-sm);
+    font-size: 0.9rem;
+}
+
+.unsaved-banner-text strong {
+    display: block;
+    margin-bottom: 0.15rem;
+}
+
+.unsaved-banner-text code {
+    font-family: var(--font-mono);
+    font-size: 0.84em;
+    background-color: var(--surface);
+    padding: 0.08rem 0.35rem;
+    border-radius: 4px;
+}
+
+.unsaved-banner-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+}
+
+/* Active Certificate Card */
+.cert-card-active {
+    border-style: solid;
+    box-shadow: var(--shadow-sm);
+}
+
+.cert-card-active:hover {
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-md);
+}
+
+.cert-media {
+    width: 100%;
+    aspect-ratio: 16 / 10;
+    background-color: var(--surface-alt);
+    border-bottom: 1px solid var(--border);
+    overflow: hidden;
+}
+
+.cert-media .cert-thumb {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-bottom: none;
+}
+
+.cert-pdf-preview {
+    width: 100%;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 0.6rem;
+    padding: 1rem;
+    background: linear-gradient(135deg, var(--surface-alt) 0%, var(--primary-soft) 100%);
+    text-align: center;
+}
+
+.pdf-badge {
+    display: inline-block;
+    font-family: var(--font-mono);
+    font-weight: 800;
+    font-size: 1.05rem;
+    letter-spacing: 0.06em;
+    padding: 0.45rem 0.9rem;
+    border-radius: 8px;
+    background-color: #b42318;
+    color: #ffffff;
+}
+
+.pdf-filename {
+    font-family: var(--font-mono);
+    font-size: 0.78rem;
+    color: var(--text-muted);
+    word-break: break-word;
+    max-width: 90%;
+}
+
+.skill-chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.35rem;
+    margin-top: 0.35rem;
+}
+
+.cert-actions {
+    margin-top: auto;
+    padding-top: 0.9rem;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem;
+    border-top: 1px solid var(--border);
+}
+
+.cert-action-btn {
+    padding: 0.38rem 0.7rem;
+    font-size: 0.8rem;
+    flex: 1 1 auto;
+}
+
+.btn-danger {
+    background-color: transparent;
+    color: var(--error);
+    border: 1px solid var(--error);
+}
+
+.btn-danger:hover {
+    background-color: var(--error-bg);
+    color: var(--error);
+}
+
+/* Certificate Empty State */
+.cert-empty-state {
+    display: none;
+    text-align: center;
+    padding: 3rem 1.5rem;
+    background-color: var(--surface);
+    border: 1.5px dashed var(--border);
+    border-radius: var(--radius);
+}
+
+.cert-empty-state h3 {
+    font-size: 1.25rem;
+    margin-bottom: 0.45rem;
+}
+
+.cert-empty-state p {
+    color: var(--text-muted);
+    max-width: 560px;
+    margin: 0 auto 1.25rem;
+    font-size: 0.95rem;
+}
+
+/* Modals (Add/Edit Form & Viewer) */
+.modal-overlay {
+    display: none;
+    position: fixed;
+    inset: 0;
+    z-index: 400;
+    background-color: rgba(12, 24, 34, 0.62);
+    padding: 1.25rem;
+    align-items: center;
+    justify-content: center;
+    overflow-y: auto;
+}
+
+.modal-overlay.open {
+    display: flex;
+}
+
+.modal-dialog {
+    width: 100%;
+    max-width: 580px;
+    max-height: 90vh;
+    overflow-y: auto;
+    background-color: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow-md);
+    display: flex;
+    flex-direction: column;
+}
+
+.modal-dialog.modal-lg {
+    max-width: 880px;
+}
+
+.modal-header {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 1rem;
+    padding: 1.15rem 1.4rem;
+    border-bottom: 1px solid var(--border);
+}
+
+.modal-header h2 {
+    font-size: 1.25rem;
+    line-height: 1.3;
+}
+
+.modal-close {
+    width: 34px;
+    height: 34px;
+    border-radius: 8px;
+    border: 1px solid var(--border);
+    background-color: var(--surface-alt);
+    color: var(--text);
+    cursor: pointer;
+    font-size: 1.1rem;
+    flex-shrink: 0;
+}
+
+.modal-close:hover {
+    border-color: var(--primary);
+    color: var(--primary);
+}
+
+.modal-body {
+    padding: 1.35rem 1.4rem;
+}
+
+.modal-footer {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: flex-end;
+    gap: 0.65rem;
+    padding: 1rem 1.4rem;
+    border-top: 1px solid var(--border);
+    background-color: var(--surface-alt);
+}
+
+.upload-preview {
+    display: none;
+    align-items: center;
+    gap: 0.85rem;
+    margin-top: 0.65rem;
+    padding: 0.65rem;
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    background-color: var(--surface-alt);
+}
+
+.upload-preview img {
+    width: 72px;
+    height: 48px;
+    object-fit: cover;
+    border-radius: 6px;
+}
+
+.upload-preview-meta strong {
+    display: block;
+    font-size: 0.88rem;
+    word-break: break-word;
+}
+
+.upload-preview-meta span {
+    font-size: 0.78rem;
+    color: var(--text-muted);
+}
+
+.cert-viewer-img {
+    max-width: 100%;
+    max-height: 62vh;
+    margin: 0 auto;
+    border-radius: var(--radius-sm);
+    border: 1px solid var(--border);
+}
+
+.cert-viewer-pdf {
+    width: 100%;
+    height: 62vh;
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    background-color: #ffffff;
+}
+
+@media (max-width: 640px) {
+    .cert-search-wrap {
+        max-width: none;
+        width: 100%;
+    }
+
+    .cert-toolbar-actions {
+        width: 100%;
+    }
+
+    .cert-toolbar-actions .btn {
+        flex: 1 1 auto;
+    }
+
+    .modal-overlay {
+        padding: 0.75rem;
+    }
+}

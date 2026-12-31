@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="Certificate placeholder slots and record template for VM Moulya (USN: 4GW24CS112).">
+    <meta name="description" content="Certificate Management System and gallery for VM Moulya (USN: 4GW24CS112). Supports JPG, PNG, and PDF certificates permanently on GitHub Pages.">
     <title>Certificates | VM Moulya — Student Portfolio</title>
     <link rel="stylesheet" href="css/style.css">
 </head>
@@ -50,115 +50,93 @@
                 </nav>
                 <h1 class="page-title">Certificates</h1>
                 <p class="page-subtitle">
-                    Structured placeholder gallery ready to hold verified course, workshop, and event certificates.
+                    Manage, search, filter, view, and download JPG, PNG, and PDF certificates. Permanently stored via
+                    <code>certificates/</code> and <code>data/certificates.js</code> for GitHub Pages.
                 </p>
             </div>
         </section>
 
-        <!-- Honest Placeholder Slots -->
+        <!-- Certificate Management System Section -->
         <section class="section">
             <div class="container">
                 <div class="notice-box" role="note">
-                    <strong>No Fabricated Records:</strong> Certificates and achievements have intentionally been
-                    left blank as placeholder slots. Replace the details below only with your real, verified
-                    certificates.
+                    <strong>GitHub Pages Permanent Storage:</strong> Because GitHub Pages is static hosting, certificates are loaded
+                    from <code>data/certificates.js</code> (no backend or <code>localStorage</code> required).
+                    Use <strong>Add Certificate</strong> to add/edit cards live, then click <strong>Export certificates.js</strong>,
+                    place the certificate file inside <code>certificates/</code>, replace <code>data/certificates.js</code>, and push to GitHub.
                 </div>
 
-                <div class="grid-3">
-                    <article class="cert-card">
-                        <img class="cert-thumb" src="images/certificate-placeholder.jpg" alt="Blank minimalist certificate frame placeholder" loading="lazy">
-                        <div class="cert-body">
-                            <span class="placeholder-tag" style="margin-left: 0; align-self: flex-start;">Slot 1 · Placeholder</span>
-                            <h3>Certificate Title — To Be Added</h3>
-                            <p class="cert-meta"><strong>Category:</strong> Online Course / MOOC (Example)</p>
-                            <p class="cert-meta"><strong>Issuing Organization:</strong> Pending entry</p>
-                            <p class="cert-meta"><strong>Issue Date:</strong> MM / YYYY</p>
-                            <div class="cert-status">
-                                <span>ID: Not added</span>
-                                <span>Pending</span>
-                            </div>
-                        </div>
-                    </article>
-
-                    <article class="cert-card">
-                        <img class="cert-thumb" src="images/certificate-placeholder.jpg" alt="Blank minimalist certificate frame placeholder" loading="lazy">
-                        <div class="cert-body">
-                            <span class="placeholder-tag" style="margin-left: 0; align-self: flex-start;">Slot 2 · Placeholder</span>
-                            <h3>Certificate Title — To Be Added</h3>
-                            <p class="cert-meta"><strong>Category:</strong> Technical Workshop (Example)</p>
-                            <p class="cert-meta"><strong>Issuing Organization:</strong> Pending entry</p>
-                            <p class="cert-meta"><strong>Issue Date:</strong> MM / YYYY</p>
-                            <div class="cert-status">
-                                <span>ID: Not added</span>
-                                <span>Pending</span>
-                            </div>
-                        </div>
-                    </article>
-
-                    <article class="cert-card">
-                        <img class="cert-thumb" src="images/certificate-placeholder.jpg" alt="Blank minimalist certificate frame placeholder" loading="lazy">
-                        <div class="cert-body">
-                            <span class="placeholder-tag" style="margin-left: 0; align-self: flex-start;">Slot 3 · Placeholder</span>
-                            <h3>Certificate Title — To Be Added</h3>
-                            <p class="cert-meta"><strong>Category:</strong> Participation / Seminar (Example)</p>
-                            <p class="cert-meta"><strong>Issuing Organization:</strong> Pending entry</p>
-                            <p class="cert-meta"><strong>Issue Date:</strong> MM / YYYY</p>
-                            <div class="cert-status">
-                                <span>ID: Not added</span>
-                                <span>Pending</span>
-                            </div>
-                        </div>
-                    </article>
+                <!-- Unsaved Session Changes Banner (appears only after Add/Edit/Delete) -->
+                <div class="unsaved-banner" id="unsaved-banner" role="status" aria-live="polite">
+                    <div class="unsaved-banner-text">
+                        <strong>Unsaved changes in this preview</strong>
+                        <span id="pending-files-info">Export <code>certificates.js</code> and push to GitHub Pages to keep these changes permanently.</span>
+                    </div>
+                    <div class="unsaved-banner-actions">
+                        <button type="button" class="btn btn-primary btn-sm" id="banner-export-btn">Export certificates.js</button>
+                        <button type="button" class="btn btn-secondary btn-sm" id="copy-cert-data-btn">Copy Data Code</button>
+                        <button type="button" class="btn btn-secondary btn-sm" id="reset-cert-changes-btn">Reset</button>
+                    </div>
                 </div>
+
+                <!-- Search & Action Toolbar -->
+                <div class="cert-toolbar">
+                    <div class="cert-search-wrap">
+                        <label for="cert-search" class="skip-link">Search certificates</label>
+                        <input
+                            type="search"
+                            id="cert-search"
+                            class="cert-search-input"
+                            placeholder="Search by name, organisation, category, or skill..."
+                            aria-label="Search certificates"
+                        >
+                    </div>
+
+                    <div class="cert-toolbar-actions">
+                        <button type="button" class="btn btn-secondary btn-sm" id="export-cert-btn">Export certificates.js</button>
+                        <button type="button" class="btn btn-primary btn-sm" id="add-cert-btn">+ Add Certificate</button>
+                    </div>
+                </div>
+
+                <!-- Category Filter Bar -->
+                <div class="filter-bar" role="region" aria-label="Filter certificates by category">
+                    <div class="filter-buttons" id="cert-filter-buttons"></div>
+                    <p class="project-count" id="cert-count" aria-live="polite">0 certificates added yet</p>
+                </div>
+
+                <!-- Dynamic Certificate Cards Gallery (populated by js/certificates.js) -->
+                <div class="grid-3" id="cert-gallery"></div>
+
+                <!-- Empty / No Match State -->
+                <div class="cert-empty-state" id="cert-empty-state" aria-live="polite"></div>
             </div>
         </section>
 
-        <!-- Certificate Summary Table -->
+        <!-- Dynamic Certificate Summary Table -->
         <section class="section section-alt">
             <div class="container">
                 <div class="section-header">
-                    <span class="eyebrow">Log Template</span>
-                    <h2 class="section-title">Certificate Record Table</h2>
+                    <span class="eyebrow">Record Table</span>
+                    <h2 class="section-title">Certificate Record Log</h2>
                     <p class="section-subtitle">
-                        Keep track of certificate details and verification links in one clean table.
+                        Updates automatically whenever you add, edit, delete, search, or filter certificates.
                     </p>
                 </div>
 
                 <div class="table-responsive">
                     <table class="data-table">
-                        <caption>Placeholder Certificate Log (Update With Verified Entries)</caption>
+                        <caption>Verified Certificates Loaded from <code>data/certificates.js</code></caption>
                         <thead>
                             <tr>
-                                <th scope="col">Slot</th>
+                                <th scope="col">#</th>
                                 <th scope="col">Certificate Name</th>
-                                <th scope="col">Issuing Body</th>
-                                <th scope="col">Date</th>
+                                <th scope="col">Issuing Organisation</th>
+                                <th scope="col">Category</th>
+                                <th scope="col">Completion Date</th>
                                 <th scope="col">Status</th>
                             </tr>
                         </thead>
-                        <tbody>
-                            <tr>
-                                <td>01</td>
-                                <td>To be updated</td>
-                                <td>Pending</td>
-                                <td>—</td>
-                                <td><span class="placeholder-tag">Pending</span></td>
-                            </tr>
-                            <tr>
-                                <td>02</td>
-                                <td>To be updated</td>
-                                <td>Pending</td>
-                                <td>—</td>
-                                <td><span class="placeholder-tag">Pending</span></td>
-                            </tr>
-                            <tr>
-                                <td>03</td>
-                                <td>To be updated</td>
-                                <td>Pending</td>
-                                <td>—</td>
-                                <td><span class="placeholder-tag">Pending</span></td>
-                            </tr>
-                        </tbody>
+                        <tbody id="cert-table-body"></tbody>
                     </table>
                 </div>
             </div>
@@ -168,52 +146,146 @@
         <section class="section">
             <div class="container">
                 <div class="section-header">
-                    <span class="eyebrow">How-To Guide</span>
-                    <h2 class="section-title">How to Add Your Real Certificates</h2>
+                    <span class="eyebrow">GitHub Pages Guide</span>
+                    <h2 class="section-title">How to Save Certificates Permanently</h2>
                     <p class="section-subtitle">
-                        Click any step below (interactive accordion powered by jQuery <code>.slideToggle()</code>).
+                        Add new certificates anytime without editing <code>certificates.html</code> or any main JavaScript file.
                     </p>
                 </div>
 
                 <div class="accordion">
                     <div class="accordion-item">
                         <button type="button" class="accordion-trigger" aria-expanded="false">
-                            <span>1. Save your certificate image inside the images folder</span>
+                            <span>1. Add your certificate using the form above (or copy it manually)</span>
                             <span class="accordion-icon" aria-hidden="true">+</span>
                         </button>
                         <div class="accordion-panel">
-                            Export your certificate as a clean <code>.jpg</code> or <code>.png</code> image and copy it into
-                            <code>Assignment1_Portfolio/images/</code> using a simple lowercase filename such as
-                            <code>cert-html.jpg</code>.
+                            Click <strong>+ Add Certificate</strong>, upload your <code>.jpg</code>, <code>.png</code>, or
+                            <code>.pdf</code> file, fill in the details, and verify how the card looks with <strong>View</strong>
+                            and <strong>Download</strong>.
                         </div>
                     </div>
 
                     <div class="accordion-item">
                         <button type="button" class="accordion-trigger" aria-expanded="false">
-                            <span>2. Update the card details in certificates.html</span>
+                            <span>2. Export certificates.js and save your file in certificates/</span>
                             <span class="accordion-icon" aria-hidden="true">+</span>
                         </button>
                         <div class="accordion-panel">
-                            Open <code>certificates.html</code>, replace <code>images/certificate-placeholder.jpg</code>
-                            with your new image path, and enter the exact title, issuing organization, completion date,
-                            and credential ID.
+                            Copy the uploaded JPG/PNG/PDF file into <code>Assignment1_Portfolio/certificates/</code> using the
+                            clean lowercase filename shown in the yellow banner, then click <strong>Export certificates.js</strong>
+                            and replace <code>Assignment1_Portfolio/data/certificates.js</code>.
                         </div>
                     </div>
 
                     <div class="accordion-item">
                         <button type="button" class="accordion-trigger" aria-expanded="false">
-                            <span>3. Check links before pushing to GitHub Pages</span>
+                            <span>3. Commit &amp; push to GitHub Pages</span>
                             <span class="accordion-icon" aria-hidden="true">+</span>
                         </button>
                         <div class="accordion-panel">
-                            Always use relative paths like <code>images/cert-html.jpg</code> and verify file names match
-                            exact uppercase/lowercase spelling, because GitHub Pages runs on case-sensitive Linux servers.
+                            Run <code>git add certificates/ data/certificates.js</code>,
+                            <code>git commit -m "Add new certificate"</code>, and <code>git push</code>.
+                            Every visitor on any device will now see your certificate permanently on GitHub Pages!
                         </div>
                     </div>
                 </div>
             </div>
         </section>
     </main>
+
+    <!-- Add / Edit Certificate Modal -->
+    <div class="modal-overlay" id="cert-modal" role="dialog" aria-modal="true" aria-labelledby="cert-modal-title" aria-hidden="true">
+        <div class="modal-dialog">
+            <div class="modal-header">
+                <h2 id="cert-modal-title">Add Certificate</h2>
+                <button type="button" class="modal-close" data-close-modal="cert-modal" aria-label="Close modal">✕</button>
+            </div>
+            <form id="cert-form" novalidate>
+                <div class="modal-body">
+                    <div class="form-group">
+                        <label for="cert-file">Certificate Image or PDF Upload *</label>
+                        <input
+                            type="file"
+                            id="cert-file"
+                            class="form-control"
+                            accept=".jpg,.jpeg,.png,.pdf,image/jpeg,image/png,application/pdf"
+                        >
+                        <p class="muted-note" id="cert-file-hint" style="margin-top:0.25rem;font-size:0.8rem;">
+                            Accepted formats: JPG, PNG, or PDF (max 10 MB)
+                        </p>
+                        <span class="error-text" id="cert-file-error" role="alert"></span>
+                        <div class="upload-preview" id="cert-upload-preview"></div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="cert-name">Certificate Name *</label>
+                        <input type="text" id="cert-name" class="form-control" placeholder="e.g., Responsive Web Design" required>
+                        <span class="error-text" id="cert-name-error" role="alert"></span>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="cert-issuer">Issuing Organisation *</label>
+                        <input type="text" id="cert-issuer" class="form-control" placeholder="e.g., NPTEL, freeCodeCamp, College Name" required>
+                        <span class="error-text" id="cert-issuer-error" role="alert"></span>
+                    </div>
+
+                    <div class="grid-2" style="gap:1rem;">
+                        <div class="form-group" style="margin-bottom:0;">
+                            <label for="cert-date">Completion Date *</label>
+                            <input type="date" id="cert-date" class="form-control" required>
+                            <span class="error-text" id="cert-date-error" role="alert"></span>
+                        </div>
+
+                        <div class="form-group" style="margin-bottom:0;">
+                            <label for="cert-category">Category *</label>
+                            <select id="cert-category" class="form-control" required>
+                                <option value="">-- Select category --</option>
+                                <option value="Online Course">Online Course</option>
+                                <option value="Technical Workshop">Technical Workshop</option>
+                                <option value="Certification">Certification</option>
+                                <option value="Internship">Internship</option>
+                                <option value="Hackathon">Hackathon</option>
+                                <option value="Seminar">Seminar</option>
+                                <option value="Other">Other</option>
+                            </select>
+                            <span class="error-text" id="cert-category-error" role="alert"></span>
+                        </div>
+                    </div>
+
+                    <div class="form-group" style="margin-top:1rem;margin-bottom:0;">
+                        <label for="cert-skills">Skills Acquired *</label>
+                        <input type="text" id="cert-skills" class="form-control" placeholder="Comma-separated, e.g., HTML5, CSS3, Responsive Design" required>
+                        <span class="error-text" id="cert-skills-error" role="alert"></span>
+                    </div>
+                </div>
+
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary btn-sm" data-close-modal="cert-modal">Cancel</button>
+                    <button type="submit" class="btn btn-primary btn-sm" id="cert-submit-btn">Add to Gallery</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Certificate Viewer Modal (Image / PDF) -->
+    <div class="modal-overlay" id="cert-view-modal" role="dialog" aria-modal="true" aria-labelledby="cert-view-title" aria-hidden="true">
+        <div class="modal-dialog modal-lg">
+            <div class="modal-header">
+                <div>
+                    <h2 id="cert-view-title">Certificate Preview</h2>
+                    <p class="muted-note" id="cert-view-meta" style="margin-top:0.2rem;"></p>
+                </div>
+                <button type="button" class="modal-close" data-close-modal="cert-view-modal" aria-label="Close preview">✕</button>
+            </div>
+            <div class="modal-body" id="cert-view-body" style="text-align:center;"></div>
+            <div class="modal-footer">
+                <a href="#" target="_blank" rel="noopener noreferrer" class="btn btn-secondary btn-sm" id="cert-view-newtab">Open in New Tab</a>
+                <a href="#" download class="btn btn-primary btn-sm" id="cert-view-download">Download File</a>
+                <button type="button" class="btn btn-secondary btn-sm" data-close-modal="cert-view-modal">Close</button>
+            </div>
+        </div>
+    </div>
 
     <!-- Shared Footer -->
     <footer class="site-footer">
@@ -243,7 +315,9 @@
     <button type="button" class="back-to-top" id="back-to-top" aria-label="Back to top">↑</button>
 
     <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+    <script src="data/certificates.js"></script>
     <script src="js/jquery-effects.js"></script>
     <script src="js/script.js"></script>
+    <script src="js/certificates.js"></script>
 </body>
 </html>
